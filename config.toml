@@ -79,20 +79,20 @@ enableInlineShortcodes = true
     {name = "Email", handle = "logan@thisdomain", url = "mailto:logan@thisdomain"},
   ]
 
-# Projects listed on /projects/. Anything reachable on the web belongs here;
-# omit `repo` for the closed-source ones and `url` for the self-hosted ones.
+# Projects listed on /projects/, newest first. Anything people can open on the web or
+# download belongs here; omit `repo` for the closed-source ones.
 # Unreleased work stays off the list.
+[[params.projects]]
+  name = "OpenPTP"
+  description = "Move, cull and crop photos on any camera that speaks PTP or MTP over USB."
+  url = "https://github.com/logan-han/openptp/releases/latest"
+  repo = "https://github.com/logan-han/openptp"
+
 [[params.projects]]
   name = "Threads Deleter"
   description = "Bulk-deletes your own Threads posts through Meta's official API."
   url = "https://threads.han.life"
   repo = "https://github.com/logan-han/threads-deleter"
-
-[[params.projects]]
-  name = "Tuckshop"
-  description = "Recurring school lunch orders for Flexischools: pick the days and the food once, then place a whole term in one go."
-  url = "https://tuckshop.han.life"
-  repo = "https://github.com/logan-han/tuckshop"
 
 [[params.projects]]
   name = "pollywiki"
@@ -123,8 +123,3 @@ enableInlineShortcodes = true
   description = "Real-time multiplayer party game: describe a secret word in emojis while everyone races to guess it."
   url = "https://emoji.han.life"
   repo = "https://github.com/logan-han/emoji-guesser"
-
-[[params.projects]]
-  name = "Hearth"
-  description = "Self-hosted family assistant in a Telegram chat: shared calendar, lists, reminders and email answers."
-  repo = "https://github.com/logan-han/hearth"
