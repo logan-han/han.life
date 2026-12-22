@@ -1,49 +1,40 @@
 {{ define "main" }}
-<section class="hero">
-    {{ partial "hero-frame.html" . }}
-
-    <div class="hero-stage hero-stage-page">
-        <div class="hero-inner">
-            <h1 class="page-title">{{ .Title }}<span class="hero-dot">.</span></h1>
-
-            {{ with .Content }}
-            <div class="page-lede">{{ . }}</div>
-            {{ end }}
-
-            {{ with .Site.Params.projects }}
-            <div class="projects">
-                <div class="projects-head">
-                    <span>Index</span>
-                    <span class="projects-rule" aria-hidden="true"></span>
-                    <span>{{ printf "%02d" (len .) }}</span>
-                </div>
-
-                <div class="project-grid">
-                    {{ range $i, $p := . }}
-                    <div class="project">
-                        <span class="project-label">
-                            <span>{{ printf "%02d" (add $i 1) }}</span>
-                        </span>
-                        <a class="project-name" href="{{ or $p.url $p.repo }}" target="_blank" rel="noopener noreferrer">
-                            <span>{{ $p.name }}</span>
-                            <span class="project-arrow" aria-hidden="true">↗</span>
-                        </a>
-                        <p class="project-desc">{{ $p.description }}</p>
-                        <span class="project-links">
-                            {{ with $p.url }}
-                            <a class="project-host" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ replaceRE "^https?://" "" . }}</a>
-                            {{ end }}
-                            {{ with $p.repo }}
-                            {{ with $p.url }}<span class="project-sep">/</span>{{ end }}
-                            <a class="project-src" href="{{ . }}" target="_blank" rel="noopener noreferrer">Source</a>
-                            {{ end }}
-                        </span>
-                    </div>
-                    {{ end }}
-                </div>
+<div class="paper">
+    {{ partial "nav.html" . }}
+    <main>
+        <header class="bars">
+            <h1 class="visually-hidden">{{ .Title }}</h1>
+            <div class="letters letters-wide" aria-hidden="true">
+                <pre>{{ partial "letters.html" .Title }}</pre>
             </div>
+            {{ with .Content }}
+            <div class="say">{{ . }}</div>
             {{ end }}
-        </div>
-    </div>
-</section>
+        </header>
+
+        {{ with .Site.Params.projects }}
+        <table class="projects">
+            <thead>
+                <tr>
+                    <th scope="col">Project</th>
+                    <th scope="col">What it does</th>
+                    <th scope="col">Where</th>
+                    <th scope="col">Code</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{- range . }}
+                <tr>
+                    <th scope="row"><a href="{{ or .url .repo }}">{{ .name }}</a></th>
+                    <td class="what">{{ .description | markdownify }}</td>
+                    <td>{{ if .url }}<a href="{{ .url }}">{{ .where | default (replaceRE "^https?://" "" .url) }}</a>{{ end }}</td>
+                    <td>{{ if .repo }}<a href="{{ .repo }}" aria-label="{{ .name }} source">Source</a>{{ end }}</td>
+                </tr>
+                {{- end }}
+            </tbody>
+        </table>
+        {{ end }}
+    </main>
+    {{ partial "footer.html" . }}
+</div>
 {{ end }}

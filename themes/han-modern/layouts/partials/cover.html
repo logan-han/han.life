@@ -1,0 +1,16 @@
+{{- /* The cover sheet: block letters, one line under them, then a row for each link.
+       The homepage and the 404 page are both one of these. */ -}}
+<main class="sheet">
+    <h1 class="visually-hidden">{{ .heading }}</h1>
+    <div class="letters" aria-hidden="true">
+        {{- range split .letters " " }}
+        <pre>{{ partial "letters.html" . }}</pre>
+        {{- end }}
+    </div>
+    <p class="role">{{ .line }}</p>
+    <ul class="rows">
+        {{- range .links }}
+        <li><a href="{{ .url }}"><b>{{ .name }}</b> <span>{{ .handle }}</span></a></li>
+        {{- end }}
+    </ul>
+</main>

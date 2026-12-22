@@ -41,22 +41,11 @@ enableInlineShortcodes = true
 [permalinks]
   posts = "posts/:slug/"
 
-[menu]
-  [[menu.main]]
-    name = "Home"
-    url = "/"
-    weight = 1
-
-  [[menu.main]]
-    name = "Projects"
-    url = "/projects/"
-    weight = 2
-
 [params]
   author = "Logan Han"
   description = "Systems Engineer based in Australia"
   keywords = "logan han, systems engineer, australia, technology, automation, devops"
-  info = ["Systems Engineer", "Australia"]
+  info = ["Systems engineer", "Australia"]
   avatar = "img/profile.jpg"
   ogImage = "img/og-default.png"
   ogLocale = "en_AU"
@@ -64,27 +53,26 @@ enableInlineShortcodes = true
   faviconSVG = "img/favicon.svg"
   appleTouchIcon = "img/apple-touch-icon.png"
   
-  # Color scheme: auto follows system theme (no manual toggle)
-  colorScheme = "auto"
-  hideColorSchemeToggle = false
-  
   # Google Analytics
   googleAnalytics = "G-CVEBFCXFSW"
 
-  # Contact cards on the homepage; each card shows its handle, or the url when it has none.
-  social = [
-    {name = "Github", handle = "logan-han", url = "https://github.com/logan-han"},
-    {name = "LinkedIn", handle = "in/loganhan", url = "https://www.linkedin.com/in/loganhan"},
+  # The rows on the homepage, in order. The other pages repeat them in the top bar and footer.
+  links = [
     {name = "Blog", handle = "blog.han.life", url = "https://blog.han.life"},
+    {name = "Projects", handle = "han.life/projects", url = "/projects/"},
+    {name = "GitHub", handle = "logan-han", url = "https://github.com/logan-han"},
+    {name = "LinkedIn", handle = "in/loganhan", url = "https://www.linkedin.com/in/loganhan"},
     {name = "Email", handle = "logan@thisdomain", url = "mailto:logan@thisdomain"},
   ]
 
 # Projects listed on /projects/, newest first. Anything people can open on the web or
-# download belongs here; omit `repo` for the closed-source ones.
+# download belongs here. `url` is where to get it and shows as its address; set `where`
+# to show something else. Omit `repo` for the closed-source ones.
 # Unreleased work stays off the list.
 [[params.projects]]
   name = "OpenPTP"
   description = "Move, cull and crop photos on any camera that speaks PTP or MTP over USB."
+  where = "macOS and Linux"
   url = "https://github.com/logan-han/openptp/releases/latest"
   repo = "https://github.com/logan-han/openptp"
 
@@ -96,30 +84,30 @@ enableInlineShortcodes = true
 
 [[params.projects]]
   name = "pollywiki"
-  description = "The Australian federal record, unedited: parliamentarians, division votes, bills and election results from official sources."
+  description = "The Australian federal record, unedited."
   url = "https://pollywiki.au"
   repo = "https://github.com/logan-han/pollywiki"
 
 [[params.projects]]
   name = "Taxman"
-  description = "Australian take-home pay, tax, HECS and mortgage calculators, every figure traced to its ATO source."
+  description = "Australian take-home pay, tax, HECS and mortgage calculators."
   url = "https://tax.han.life"
   repo = "https://github.com/logan-han/taxman"
 
 [[params.projects]]
   name = "Tax Invoice"
-  description = "Generates Australian GST tax invoices as PDF, with shareable pre-fill links."
+  description = "Generates Australian GST tax invoices as PDF."
   url = "https://invoice.han.life"
   repo = "https://github.com/logan-han/tax-invoice"
 
 [[params.projects]]
   name = "SMS OTP Burner"
-  description = "Leases a temporary Australian mobile number and reads incoming OTP codes in the browser."
+  description = "Leases a temporary Australian mobile number and reads incoming OTP codes."
   url = "https://sms.han.life"
   repo = "https://github.com/logan-han/sms-otp-burner"
 
 [[params.projects]]
   name = "Emoji Guesser"
-  description = "Real-time multiplayer party game: describe a secret word in emojis while everyone races to guess it."
+  description = "Real-time multiplayer party game: describe a secret word in emojis."
   url = "https://emoji.han.life"
   repo = "https://github.com/logan-han/emoji-guesser"

@@ -3,7 +3,6 @@
 {{- if not .IsHome }}{{ $title = printf "%s | %s" .Title .Site.Title }}{{ end }}
 {{- $description := or .Description .Site.Params.description "" }}
 {{- $shareImage := .Site.Params.ogImage | default .Site.Params.avatar }}
-{{- $darkCapable := or (eq .Site.Params.colorScheme "auto") (eq .Site.Params.colorScheme "dark") }}
 <html lang="{{ .Site.Language.Locale | default "en" }}">
 <head>
     <meta charset="utf-8">
@@ -13,9 +12,9 @@
     <meta name="keywords" content="{{ .Site.Params.keywords }}">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="{{ .Permalink }}">
-    
+
     <title>{{ $title }}</title>
-    
+
     <!-- Favicon -->
     {{ with .Site.Params.faviconSVG }}
     <link rel="icon" type="image/svg+xml" href="{{ . | relURL }}">
@@ -26,21 +25,15 @@
     {{ with .Site.Params.appleTouchIcon }}
     <link rel="apple-touch-icon" href="{{ . | relURL }}">
     {{ end }}
-    
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400..700&family=Red+Hat+Text:wght@400..700&display=swap" rel="stylesheet">
+
     <!-- Styles -->
     <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
-    {{ if $darkCapable }}
-    <link rel="stylesheet" href="{{ "css/coder-dark-simple.css" | relURL }}">
-    {{ end }}
-    
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
     <meta property="og:url" content="{{ .Permalink }}">
@@ -52,7 +45,7 @@
     <meta property="og:image" content="{{ . | absURL }}">
     <meta property="og:image:alt" content="{{ $.Site.Params.author }}">
     {{ end }}
-    
+
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="{{ .Permalink }}">
@@ -62,10 +55,11 @@
     <meta name="twitter:image" content="{{ . | absURL }}">
     <meta name="twitter:image:alt" content="{{ $.Site.Params.author }}">
     {{ end }}
-    
-    <!-- Theme color -->
-    <meta name="theme-color" content="#1565c0">
-    <meta name="msapplication-TileColor" content="#1565c0">
+
+    <!-- Theme color, matching --paper in style.css -->
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1f17">
+    <meta name="msapplication-TileColor" content="#0b5c3c">
 
     {{ partial "structured-data.html" . }}
 
@@ -86,31 +80,7 @@
     </script>
     {{ end }}
 </head>
-
-{{ $csClass := "colorscheme-light" }}
-{{ if eq .Site.Params.colorScheme "dark" }}
-{{ $csClass = "colorscheme-dark" }}
-{{ else if eq .Site.Params.colorScheme "auto" }}
-{{ $csClass = "colorscheme-auto" }}
-{{ end }}
-
-<body class="preload-transitions {{ $csClass }}">
-    {{ if not .Site.Params.hideColorSchemeToggle }}
-    <div class="float-container">
-        <a id="dark-mode-toggle" class="colorscheme-toggle">
-            <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
-        </a>
-    </div>
-    {{ end }}
-
-    <main class="main" style="min-height: 100vh;">
-        {{ block "main" . }}{{ end }}
-    </main>
-
-    <!-- Scripts -->
-    <script src="{{ "js/main.js" | relURL }}"></script>
-    {{ if $darkCapable }}
-    <script src="{{ "js/coder.js" | relURL }}"></script>
-    {{ end }}
+<body>
+    {{ block "main" . }}{{ end }}
 </body>
 </html>

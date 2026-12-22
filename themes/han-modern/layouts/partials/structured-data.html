@@ -1,11 +1,11 @@
 {{- /* Person / ProfilePage schema. The homepage is the only real page here,
        so this is what ties the domain to the social profiles. */ -}}
 {{- if .IsHome -}}
-{{- /* The mailto entry is a deliberate placeholder, so only real profile
-       URLs go into sameAs. */ -}}
+{{- /* The mailto entry is a deliberate placeholder and the projects page is
+       our own, so only real profile URLs go into sameAs. */ -}}
 {{- $sameAs := slice -}}
-{{- range .Site.Params.social -}}
-  {{- if not (hasPrefix .url "mailto:") -}}
+{{- range .Site.Params.links -}}
+  {{- if hasPrefix .url "https://" -}}
     {{- $sameAs = $sameAs | append .url -}}
   {{- end -}}
 {{- end }}
