@@ -1,9 +1,8 @@
-{{ define "content" }}
-<section class="container centered">
-  <div class="error">
-    <h1>404</h1>
-    <h2>{{ .Site.Params.error404 | default "Page Not Found" }}</h2>
-    <p><a href="{{ "/" | relLangURL }}">Go back home</a></p>
-  </div>
-</section>
+{{ define "main" }}
+{{ $home := dict "name" "Home" "handle" "han.life" "url" ("/" | relURL) }}
+{{ partial "cover.html" (dict
+    "heading" "Page not found"
+    "letters" "404"
+    "line" "There’s no page at this address."
+    "links" (slice $home | append .Site.Params.links)) }}
 {{ end }}

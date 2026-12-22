@@ -1,22 +1,23 @@
-{{ define "content" }}
-<section class="container">
-  <div class="list">
-    <h1>{{ .Title }}</h1>
-    
-    {{ with .Content }}
-    <div>{{ . }}</div>
-    {{ end }}
-    
-    <ul>
-      {{ range .Paginator.Pages }}
-      <li>
-        <span class="date">{{ .Date.Format (.Site.Params.dateFormatList | default "January 2, 2006") }}</span>
-        <a class="title" href="{{ .RelPermalink }}">{{ .Title }}</a>
-      </li>
-      {{ end }}
-    </ul>
-    
-    {{ template "_internal/pagination.html" . }}
-  </div>
-</section>
+{{ define "main" }}
+<div class="paper">
+    {{ partial "nav.html" . }}
+    <main>
+        <header class="bars">
+            <h1 class="title">{{ .Title }}</h1>
+        </header>
+        <div class="text">
+            {{ .Content }}
+            {{ with .Pages }}
+            <ul>
+                {{- range . }}
+                <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+                {{- end }}
+            </ul>
+            {{ else }}
+            <p>Nothing is filed here yet.</p>
+            {{ end }}
+        </div>
+    </main>
+    {{ partial "footer.html" . }}
+</div>
 {{ end }}

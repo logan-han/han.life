@@ -4,7 +4,7 @@ licenselink = "https://github.com/logan-han/han.life/blob/master/LICENSE"
 description = "A modern, clean personal landing page theme for Hugo"
 homepage = "https://han.life/"
 tags = ["personal", "landing-page", "modern", "clean", "minimal"]
-features = ["responsive", "dark-mode", "animations"]
+features = ["responsive", "dark-mode"]
 min_version = "0.80.0"
 
 [author]

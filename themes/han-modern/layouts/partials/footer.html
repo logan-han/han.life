@@ -1,0 +1,7 @@
+{{- /* The bars run on to the bottom of the page, with the links again at the end. */ -}}
+<footer class="foot">
+    <a href="{{ "/" | relURL }}">{{ .Site.Params.author }}</a>
+    {{- range where .Site.Params.links "url" "ne" .RelPermalink }}
+    <a href="{{ .url }}">{{ .name }}</a>
+    {{- end }}
+</footer>
